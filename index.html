@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="《高效能人士的七个习惯》读书金句摘要——按习惯章节整理的感悟摘录">
+  <title>高效能人士的七个习惯 · 金句摘要</title>
+  <style>
+    :root {
+      --bg: #08090d;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-hover: rgba(255, 255, 255, 0.07);
+      --text: #f0f2f5;
+      --muted: #8b95a8;
+      --border: rgba(255, 255, 255, 0.08);
+      --glow: rgba(99, 102, 241, 0.35);
+      --radius: 16px;
+      --font: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    /* 背景光晕 */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.22), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 10%, rgba(236, 72, 153, 0.14), transparent),
+        radial-gradient(ellipse 50% 60% at 50% 100%, rgba(16, 185, 129, 0.1), transparent);
+    }
+
+    .bg-mesh::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 5rem 1.5rem 3.5rem;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 30%, #a5b4fc 70%, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 420px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .hero-stats div {
+      text-align: center;
+    }
+
+    .hero-stats strong {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #34d399, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .hero-stats span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* 粘性导航 */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.75rem 1rem;
+      background: rgba(8, 9, 13, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+      border-color: var(--border);
+    }
+
+    nav a.active {
+      color: #fff;
+      background: rgba(99, 102, 241, 0.2);
+      border-color: rgba(99, 102, 241, 0.4);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+    }
+
+    /* 主内容 */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 5rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-head {
+      position: relative;
+      margin-bottom: 1.75rem;
+      padding: 1.5rem 1.5rem 1.5rem 1.25rem;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .section-head::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--accent-gradient, linear-gradient(180deg, #6366f1, #a855f7));
+      border-radius: 4px 0 0 4px;
+    }
+
+    .section-num {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 900;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent, #a5b4fc);
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 2rem 0 1rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* 章节配色 */
+    #intro { --accent: #a5b4fc; --accent-gradient: linear-gradient(180deg, #818cf8, #c084fc); }
+    #habit1 { --accent: #34d399; --accent-gradient: linear-gradient(180deg, #10b981, #34d399); }
+    #habit2 { --accent: #60a5fa; --accent-gradient: linear-gradient(180deg, #3b82f6, #60a5fa); }
+    #habit3 { --accent: #fbbf24; --accent-gradient: linear-gradient(180deg, #f59e0b, #fbbf24); }
+    #relation { --accent: #f472b6; --accent-gradient: linear-gradient(180deg, #ec4899, #f472b6); }
+    #habit4 { --accent: #22d3ee; --accent-gradient: linear-gradient(180deg, #06b6d4, #22d3ee); }
+    #habit5 { --accent: #c084fc; --accent-gradient: linear-gradient(180deg, #a855f7, #c084fc); }
+    #habit6 { --accent: #fb923c; --accent-gradient: linear-gradient(180deg, #f97316, #fb923c); }
+    #habit7 { --accent: #4ade80; --accent-gradient: linear-gradient(180deg, #22c55e, #4ade80); }
+
+    /* 金句卡片 */
+    .quotes {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    blockquote {
+      position: relative;
+      margin: 0;
+      padding: 1.15rem 1.25rem 1.15rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    blockquote::before {
+      content: "\201C";
+      position: absolute;
+      left: 0.65rem;
+      top: 0.1rem;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--accent, #6366f1);
+      opacity: 0.5;
+      font-family: Georgia, serif;
+    }
+
+    blockquote:hover {
+      transform: translateX(4px);
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), -3px 0 0 var(--accent, #6366f1);
+    }
+
+    blockquote p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: #d1d5db;
+    }
+
+    /* 高亮金句（较短有力的句子） */
+    blockquote.featured {
+      padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    blockquote.featured p {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    blockquote.featured::before {
+      font-size: 2.8rem;
+      opacity: 0.7;
+    }
+
+    /* 说明块 */
+    .note {
+      margin-top: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.93rem;
+      color: #c4cad4;
+    }
+
+    .note strong {
+      color: var(--accent, #a5b4fc);
+      font-weight: 700;
+    }
+
+    /* 表格 */
+    .table-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      vertical-align: top;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th {
+      background: rgba(99, 102, 241, 0.15);
+      color: #c7d2fe;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+
+    tbody th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-weight: 600;
+      width: 4.5rem;
+    }
+
+    tbody td {
+      background: var(--surface);
+      color: #c4cad4;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td { border-bottom: none; }
+
+    td strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* 矩阵色标 */
+    #habit3 td:first-of-type strong { color: #f87171; }
+    #habit3 td:last-of-type strong { color: #34d399; }
+    #habit3 tr:last-child td strong { color: #fbbf24; }
+
+    ul.compact {
+      margin: 0.6rem 0 0;
+      padding-left: 1.1rem;
+    }
+
+    ul.compact li {
+      margin: 0.4rem 0;
+      color: #b0b8c4;
+    }
+
+    ul.compact li strong { color: var(--text); }
+
+    /* 六种模式 - Bento 网格 */
+    dl.modes {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+
+    dl.modes div {
+      padding: 1rem 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    dl.modes div:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.3);
+    }
+
+    dl.modes div:first-child {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(34, 211, 238, 0.04));
+      border-color: rgba(34, 211, 238, 0.25);
+    }
+
+    dl.modes dt {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+      font-size: 0.92rem;
+    }
+
+    dl.modes dd {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* 情感账户标签云 */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .tags span {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #fda4af;
+      background: rgba(244, 114, 182, 0.12);
+      border: 1px solid rgba(244, 114, 182, 0.2);
+    }
+
+    /* 四层面 */
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .pillars span {
+      flex: 1 1 auto;
+      min-width: 7rem;
+      text-align: center;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.2);
+      color: #86efac;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer p { margin: 0.3rem 0; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 3.5rem 1rem 2.5rem; }
+      .hero-stats { gap: 1.5rem; }
+      .hero-stats strong { font-size: 1.4rem; }
+      .section-num { display: none; }
+      blockquote:hover { transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      section { opacity: 1; transform: none; transition: none; }
+      .hero-badge, .hero h1, .hero p, .hero-stats { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-badge">Reading Notes</div>
+    <h1>高效能人士的<br>七个习惯</h1>
+    <p>读书路上的金句与感悟，按习惯章节重新编排</p>
+    <div class="hero-stats">
+      <div><strong>7</strong><span>核心习惯</span></div>
+      <div><strong>80+</strong><span>精选金句</span></div>
+      <div><strong>3</strong><span>成长维度</span></div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav aria-label="章节导航">
+      <a href="#intro">开篇</a>
+      <a href="#habit1">习惯一</a>
+      <a href="#habit2">习惯二</a>
+      <a href="#habit3">习惯三</a>
+      <a href="#relation">人际基础</a>
+      <a href="#habit4">习惯四</a>
+      <a href="#habit5">习惯五</a>
+      <a href="#habit6">习惯六</a>
+      <a href="#habit7">习惯七</a>
+    </nav>
+  </div>
+
+  <main class="page">
+
+    <section id="intro">
+      <div class="section-head">
+        <span class="section-num">00</span>
+        <span class="section-label">开篇</span>
+        <h2>思维方式与原则</h2>
+      </div>
+      <div class="quotes">
+        <blockquote class="featured"><p>「塑造性格」而不是「获得成功」。</p></blockquote>
+        <blockquote><p>「坚持核心、刺激进步」。</p></blockquote>
+        <blockquote class="featured"><p>没有原则，就没有效率。</p></blockquote>
+        <blockquote><p>把最重要的目标安排在精力充沛的时间。</p></blockquote>
+        <blockquote><p>即使在微软创业最紧张的时期，盖茨也会定期抽出一整周阅读和反思。</p></blockquote>
+        <blockquote><p>变化越彻底，挑战越严峻，这七个习惯对人们越重要。</p></blockquote>
+        <blockquote><p>最辉煌的成就要靠互赖和合作才能成就，远远不是靠个人能力可企及的。</p></blockquote>
+        <blockquote><p>心灵的平和宁静，远非这些技巧所能企及。</p></blockquote>
+        <blockquote class="featured"><p>谁也无法说服他人改变。</p></blockquote>
+        <blockquote><p>凡是秉持自己的信念而活，就能产生自尊自重与自制力，并且内心平和。你会以内在的价值标准，而不是旁人的好恶或与别人比较的结果，来衡量自己。这时候，事情对错与别人是否发现无关。</p></blockquote>
+        <blockquote><p>每个人的思维方式都是那么根深蒂固。</p></blockquote>
+        <blockquote><p>只有心存善念，才能赋予人际关系技巧以生命。</p></blockquote>
+        <blockquote><p>本质要比言行更具说服力。</p></blockquote>
+        <blockquote><p>「思维方式」从广义上来讲，是指我们「看」世界的方法。</p></blockquote>
+        <blockquote><p>思维方式是行为与态度的源头。</p></blockquote>
+        <blockquote><p>科学研究的每一项重大突破，几乎都是首先打破传统、打破旧思维与旧模式才得以成功。</p></blockquote>
+        <blockquote><p>实践是个别的、具体的，而原则是深刻的、基本的和普遍的。</p></blockquote>
+        <blockquote><p>比起为改变态度和行为所作出的努力，正确的思维方式对于个人和人际关系效能的影响要大得多。</p></blockquote>
+        <blockquote class="featured"><p>人的行为总是一再重复。因此卓越不是一时的行为，而是习惯。</p></blockquote>
+        <blockquote class="featured"><p>思想决定行动，行动决定习惯，习惯决定品德，品德决定命运。</p></blockquote>
+        <blockquote><p>人性的较高层次必须通过人际关系体现，人生也是互赖的。</p></blockquote>
+        <blockquote class="featured"><p>效能在于产出与产能的平衡。</p></blockquote>
+      </div>
+    </section>
+
+    <section id="habit1">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <span class="section-label">私人领域 · 从依赖到独立</span>
+        <h2>习惯一：积极主动</h2>
+      </div>
+      <div class="quotes">
+        <blockquote class="featured"><p>最令人鼓舞的事实，莫过于人类确实能主动努力以提升生命价值。</p></blockquote>
+        <blockquote><p>人生有三种主要的价值观：一是经验价值观，来自自身经历；二是创造价值观，源于个人独创；三是态度价值观，即面临绝症等困境时的回应。</p></blockquote>
+        <blockquote><p>积极主动的人专注于「影响圈」，他们专心做自己力所能及的事。他们的能量是积极的，能够使影响圈不断扩大、扩张和成长。</p></blockquote>
+        <blockquote class="featured"><p>积极的做法应该是「由内而外」地改变，即先改变个人行为，让自己变得更充实、更具创造力，然后再去施加影响，改变环境。</p></blockquote>
+        <blockquote><p>对待错误的积极态度应是马上承认，改正并从中吸取教训，这样才能真正反败为胜。</p></blockquote>
+        <blockquote><p>影响圈的核心就是作出承诺与信守承诺的能力。积极主动的本质和最清晰的表现，就是对自己或别人有所承诺，然后从不食言。</p></blockquote>
+        <blockquote><p>两种能够直接掌控人生的途径：一是作出承诺，并信守诺言；二是确立目标，并付诸实践。</p></blockquote>
+        <blockquote class="featured"><p>学会做照亮他人的蜡烛，而不是评判对错的法官；以身作则，而不是一心挑错；解决问题，而不是制造事端。</p></blockquote>
+        <blockquote><p>我们要对独立意志的天赋善加利用，对自己的效能和幸福负责，对身边的环境负责——这是后面每一个习惯的基础。</p></blockquote>
+        <blockquote><p>满意源自内心。那些对人性一无所知的人总是妄图通过改变外在而不是内在性情来追求幸福，结果必是徒劳无功，而本来想摆脱的痛苦却会与日俱增。</p></blockquote>
+      </div>
+      <div class="note">
+        <strong>问题三分法</strong>
+        <ul class="compact">
+          <li><strong>可直接控制</strong>：通过培养正确习惯来解决。</li>
+          <li><strong>可间接控制</strong>：通过改进施加影响的方法来解决。</li>
+          <li><strong>无法控制</strong>：改变面部曲线，以微笑、真诚与平和来接受现实。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="habit2">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <span class="section-label">私人领域</span>
+        <h2>习惯二：以终为始</h2>
+      </div>
+      <div class="quotes">
+        <blockquote class="featured"><p>我们做任何事都是先在头脑中构思（智力上的第一次创造），然后付诸实践（体力上的第二次创造）。</p></blockquote>
+        <blockquote><p>把制定目标看得与实践本身同样重要。</p></blockquote>
+        <blockquote class="featured"><p>管理是正确地做事，领导则是做正确的事。</p></blockquote>
+        <blockquote><p>成功，甚至求生的关键并不在于你流了多少血汗，而在于你努力的方向是否正确。因此无论在哪个行业，领导都重于管理。</p></blockquote>
+        <blockquote><p>再成功的管理也无法弥补领导的失败，而领导难就难在常常陷于管理的思维定式难以自拔。</p></blockquote>
+        <blockquote><p>很多人连自己的价值观都没有搞清楚，就忙于提高效率，制定目标或完成任务。</p></blockquote>
+        <blockquote><p>以永恒不变的原则作为生活中心，就能建立高效能的思维方式，也就能正确审视所有其他的生活中心。</p></blockquote>
+        <blockquote><p>以原则为生活中心的人总是见解不凡，思想与行为也独具一格。坚实、稳定的内在核心赋予他们高度安全感、人生方向、智慧与力量，会让他们度过积极而充实的一生。</p></blockquote>
+        <blockquote><p>一个真正反映每个成员的共同愿景和价值观的使命宣言，能调动他们的创造力和奉献精神，使他们不再需要旁人的指挥、监督和批评。</p></blockquote>
+      </div>
+      <p class="note"><strong>生活中心：</strong>以原则为中心。</p>
+    </section>
+
+    <section id="habit3">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <span class="section-label">私人领域</span>
+        <h2>习惯三：要事第一</h2>
+      </div>
+      <div class="quotes">
+        <blockquote><p>独立意志：有效管理的先决条件。</p></blockquote>
+        <blockquote><p>领导者首先要决定的，就是哪些事情是重要的；而作为管理者，就是要将这些重要的事务优先安排。</p></blockquote>
+        <blockquote><p>在特定时刻始终坚持自己的既定价值观，不屈服于一时的冲动和欲望。</p></blockquote>
+        <blockquote><p>如果你过分注重第一象限事务，那么它们的范围就会变得越来越大，最终占据你全部的时间和精力。</p></blockquote>
+        <blockquote class="featured"><p>通过花费更多时间在第二象限事务上，以期减少第一象限事务的数量。</p></blockquote>
+        <blockquote class="featured"><p>高效能人士的脑子里装的不是问题，而是机会。</p></blockquote>
+        <blockquote class="featured"><p>需要有说「不」的勇气。</p></blockquote>
+        <blockquote><p>授权是提高效能的秘诀之一。授权代表成长，不仅是个人，也是团体的成长。</p></blockquote>
+      </div>
+
+      <h3>时间管理矩阵</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>紧迫</th>
+              <th>不紧迫</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>重要</th>
+              <td><strong>Ⅰ 危机</strong>迫切问题、限定时间内必须完成的任务</td>
+              <td><strong>Ⅱ 预防</strong>预防措施、建立关系、明确新机会、制定计划、休闲</td>
+            </tr>
+            <tr>
+              <th>不重要</th>
+              <td><strong>Ⅲ 干扰</strong>接待访客、某些电话/信件/报告/会议、公共活动</td>
+              <td><strong>Ⅳ 琐事</strong>琐碎忙碌的工作、消磨时间的活动、令人愉快的活动</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>两种授权方式</h3>
+      <div class="quotes">
+        <blockquote><p><strong>指令型授权</strong>：就工作方法的每一步进行详细的指导。</p></blockquote>
+        <blockquote><p><strong>责任型授权</strong>：关注最终的结果。给人们自由，允许自行选择做事的具体方法，并为最终结果负责。</p></blockquote>
+      </div>
+      <div class="note">
+        <ul class="compact">
+          <li>对不够成熟的人：目标不必太高，指示详尽，资源充分，监督考核较频繁。</li>
+          <li>对成熟的人：分配挑战性高的任务，精简指示，减少监督考核，考评标准较为抽象。</li>
+          <li>责任型授权要求双方就预期成果、指导方针、可用资源、责任归属、明确奖惩五个方面达成清晰、坦诚的共识，并作出承诺。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="relation">
+      <div class="section-head">
+        <span class="section-num">—</span>
+        <span class="section-label">公众领域 · 从独立到互赖</span>
+        <h2>人际关系的基础</h2>
+      </div>
+      <div class="quotes">
+        <blockquote><p>良好人际关系的基础是自制与自知之明。</p></blockquote>
+        <blockquote class="featured"><p>独立是互赖的基础。</p></blockquote>
+        <blockquote><p>信赖可带来轻松、坦诚且有效的沟通。</p></blockquote>
+        <blockquote><p>最重要、最有效的投入只是听他说说话。不要随便插言、妄加判断，不要老说自己过去如何如何——只是单纯地聆听，试着理解他，让他知道你在乎他，并且尊重他。</p></blockquote>
+        <blockquote><p>建立并维持人际关系是一种长期的投资行为。</p></blockquote>
+        <blockquote class="featured"><p>问题的反面是契机。</p></blockquote>
+        <blockquote><p>为了逃避问题、避免冲突，我蹉跎了不下数月。</p></blockquote>
+      </div>
+      <div class="note">
+        <strong>情感账户的七种投资方式</strong>
+        <div class="tags">
+          <span>理解他人</span>
+          <span>注意小节</span>
+          <span>信守承诺</span>
+          <span>明确期望</span>
+          <span>正直诚信</span>
+          <span>勇于致歉</span>
+          <span>无条件的爱</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="habit4">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <span class="section-label">公众领域</span>
+        <h2>习惯四：双赢思维</h2>
+      </div>
+      <div class="quotes">
+        <blockquote><p>建立一种能突出合作价值的信息和奖励机制，激励个人和部门创造佳绩。</p></blockquote>
+        <blockquote class="featured"><p>买卖不成，仁义尚在。</p></blockquote>
+      </div>
+      <h3>人际关系的六种模式</h3>
+      <dl class="modes">
+        <div><dt>利人利己（双赢）</dt><dd>寻求双方都能接受的方案</dd></div>
+        <div><dt>两败俱伤（输/输）</dt><dd>固执己见，互不相让</dd></div>
+        <div><dt>损人利己（赢/输）</dt><dd>以击败对方为目的</dd></div>
+        <div><dt>独善其身（赢）</dt><dd>各扫门前雪</dd></div>
+        <div><dt>舍己为人（输/赢）</dt><dd>一味退让讨好</dd></div>
+        <div><dt>好聚好散（无交易）</dt><dd>无法合作时体面退出</dd></div>
+      </dl>
+    </section>
+
+    <section id="habit5">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <span class="section-label">公众领域</span>
+        <h2>习惯五：知彼解己</h2>
+      </div>
+      <div class="quotes">
+        <blockquote class="featured"><p>首先去寻求了解对方，然后再争取让对方了解自己。</p></blockquote>
+        <blockquote><p>作为倾听的最高层次，同理心倾听是指以理解为目的的倾听。</p></blockquote>
+        <blockquote><p>同理心倾听本身就是巨额的感情投资。</p></blockquote>
+        <blockquote><p>同理心倾听是有风险的。只有当你做好了被对方影响的准备，才能深入到同理心倾听的阶段。</p></blockquote>
+        <blockquote><p>平庸的业务员推销产品，杰出的业务员销售解决问题之道。万一产品不符合客户需要，也要勇于承认。</p></blockquote>
+        <blockquote><p>首先理解别人，是再生活领域里广泛适用的正确原则。</p></blockquote>
+        <blockquote class="featured"><p>品德第一，感情第二，理性第三。</p></blockquote>
+      </div>
+    </section>
+
+    <section id="habit6">
+      <div class="section-head">
+        <span class="section-num">06</span>
+        <span class="section-label">公众领域</span>
+        <h2>习惯六：统合综效</h2>
+      </div>
+      <div class="quotes">
+        <blockquote class="featured"><p>与所见略同的人沟通，益处不大；要有分歧才有收获。</p></blockquote>
+        <blockquote><p>统合综效就是整体大于部分之和。统合综效是人类所有活动中最高级的一种，唯有兼具人类四种特有的天赋，辅以双赢的动机及同理心沟通，才能达到统合综效的最高境界。</p></blockquote>
+        <blockquote class="featured"><p>统合综效的精髓就是判断和尊重差异。</p></blockquote>
+        <blockquote><p>凡是创新就得有担当，不怕失败，不断尝试，即便最后证明是错误的。不愿冒风险的人，经不起这种煎熬。</p></blockquote>
+        <blockquote><p>鼓起勇气，诚恳地言人所不敢言，总会获得相应的回馈。</p></blockquote>
+        <blockquote class="featured"><p>我们不应该单纯地模仿大师的言行，而应该追求大师所追求的。</p></blockquote>
+        <blockquote><p>寻找第三条道路，需要从非此即彼的思想中走出来，实现重要的模式转换，前后结果天差地别。</p></blockquote>
+        <blockquote><p>人际关系最可贵的地方，就是能够接触到不同的模式。统合综效的精髓就是尊重差异。</p></blockquote>
+        <blockquote><p>尊重人与人之间的差异。当有人不同意你的观点时，你应该试着寻找统合综效的第三条路——一般情况下它总是存在的。如果你坚持双赢模式，确实愿意努力理解对方，你就能找到一种让每一个人都受益更多的解决方案。</p></blockquote>
+      </div>
+      <p class="note">应对阻力：不设法削减阻力，只一味增加推力，就仿佛施力于弹簧上，终有一天引起反弹。以习惯四为目标，以习惯五为技巧，以习惯六为交往方式来应对阻力。</p>
+    </section>
+
+    <section id="habit7">
+      <div class="section-head">
+        <span class="section-num">07</span>
+        <span class="section-label">持续更新</span>
+        <h2>习惯七：不断更新</h2>
+      </div>
+      <div class="quotes">
+        <blockquote class="featured"><p>人生最值得的投资就是磨练自己。</p></blockquote>
+        <blockquote><p>工作本身并不能带来经济上的安全感。具备良好的思考、学习、创造与适应能力，才能立于不败之地。拥有财富并不代表经济独立，拥有创造财富的能力才真正可靠。</p></blockquote>
+        <blockquote><p>我们越擅长发掘别人的潜力，就越能在配偶、子女、同事或雇员身上发挥自己的想象力，而不是记忆力。我们不应该给他们「贴标签」，与他们共处时要从全新的角度「打量」他们，帮助他们独立和实现自我，并建立起美满、丰富和卓有成效的人际关系。</p></blockquote>
+        <blockquote class="featured"><p>以一个人的现有表现期许之，他不会有所长进。以他的潜能和应有成就期许之，他定能不负所望。</p></blockquote>
+        <blockquote><p>良知是一种天赋，帮助我们判断自己是否背离了正确的原则，然后引导我们向这些原则靠拢。</p></blockquote>
+      </div>
+      <div class="note">
+        <strong>四个更新层面</strong>
+        <div class="pillars">
+          <span>身体</span>
+          <span>精神</span>
+          <span>智力</span>
+          <span>社会 / 情感</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>摘录自史蒂芬·柯维《高效能人士的七个习惯》</p>
+      <p>本页为个人读书感悟整理，仅供学习交流</p>
+    </footer>
+  </main>
+
+  <script>
+    // 滚动渐入
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+    sections.forEach((s) => observer.observe(s));
+
+    // 导航高亮
+    const navLinks = document.querySelectorAll("nav a");
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+        }
+      });
+    }, { threshold: 0.3, rootMargin: "-20% 0px -60% 0px" });
+    sections.forEach((s) => navObserver.observe(s));
+  </script>
+</body>
+</html>
