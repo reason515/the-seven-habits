@@ -7,16 +7,17 @@
   <title>高效能人士的七个习惯 · 金句摘要</title>
   <style>
     :root {
-      --bg: #07080b;
-      --surface: rgba(255, 255, 255, 0.045);
-      --surface-hover: rgba(255, 255, 255, 0.075);
-      --text: #f0f2f5;
-      --muted: #9aa3b4;
-      --quiet: #747d8f;
-      --border: rgba(255, 255, 255, 0.08);
-      --glow: rgba(148, 163, 184, 0.22);
-      --radius: 16px;
-      --font: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --bg: #0a0b0a;
+      --surface: rgba(237, 232, 218, 0.048);
+      --surface-hover: rgba(237, 232, 218, 0.082);
+      --text: #f3efe2;
+      --muted: #b7ad9c;
+      --quiet: #948a7b;
+      --border: rgba(237, 232, 218, 0.105);
+      --ink: #dad1bd;
+      --paper: rgba(28, 28, 24, 0.72);
+      --radius: 8px;
+      --font: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "Microsoft YaHei", serif;
     }
 
     * { box-sizing: border-box; }
@@ -28,7 +29,7 @@
       font-family: var(--font);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.86;
       font-size: 16px;
       overflow-x: hidden;
     }
@@ -40,8 +41,8 @@
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(148, 163, 184, 0.18), transparent 62%),
-        linear-gradient(180deg, rgba(15, 23, 42, 0.84), rgba(7, 8, 11, 0.96) 36%, #07080b);
+        radial-gradient(ellipse 78% 36% at 50% -8%, rgba(168, 142, 96, 0.16), transparent 64%),
+        linear-gradient(180deg, rgba(20, 21, 18, 0.94), rgba(10, 11, 10, 0.98) 38%, #070806);
     }
 
     .bg-mesh::after {
@@ -57,16 +58,16 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, transparent, rgba(255,255,255,0.035) 48%, rgba(255,255,255,0.055) 50%, rgba(255,255,255,0.035) 52%, transparent),
-        radial-gradient(circle at 50% 16rem, rgba(255,255,255,0.055), transparent 34rem);
-      opacity: 0.72;
+        linear-gradient(90deg, transparent, rgba(237,232,218,0.024) 49%, rgba(237,232,218,0.055) 50%, rgba(237,232,218,0.024) 51%, transparent),
+        repeating-linear-gradient(180deg, rgba(237,232,218,0.018) 0 1px, transparent 1px 4.25rem);
+      opacity: 0.86;
     }
 
     /* Hero */
     .hero {
       position: relative;
       text-align: center;
-      padding: 5rem 1.5rem 3.5rem;
+      padding: 3.8rem 1.5rem 2.45rem;
       overflow: hidden;
     }
 
@@ -78,22 +79,22 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #a5b4fc;
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.25);
-      margin-bottom: 1.5rem;
+      color: #d5b56f;
+      background: rgba(213, 181, 111, 0.08);
+      border: 1px solid rgba(213, 181, 111, 0.22);
+      margin-bottom: 1.15rem;
       animation: fadeUp 0.7s ease both;
     }
 
     .hero h1 {
       margin: 0 0 1rem;
       font-size: clamp(2rem, 6vw, 3.4rem);
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.15;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #fff 18%, #dbeafe 58%, #a5b4fc);
+      letter-spacing: 0;
+      background: linear-gradient(135deg, #fffaf0 12%, #d8c59f 68%, #9fb9a8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -104,7 +105,7 @@
       margin: 0 auto;
       max-width: 520px;
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       animation: fadeUp 0.7s 0.2s ease both;
     }
 
@@ -112,7 +113,7 @@
       display: flex;
       justify-content: center;
       gap: 2.5rem;
-      margin-top: 2.5rem;
+      margin-top: 1.75rem;
       animation: fadeUp 0.7s 0.3s ease both;
     }
 
@@ -124,7 +125,7 @@
       display: block;
       font-size: 1.8rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #34d399, #6366f1);
+      background: linear-gradient(135deg, #d5b56f, #8db39d);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -143,7 +144,7 @@
       top: 0;
       z-index: 100;
       padding: 0.75rem 1rem;
-      background: rgba(8, 9, 13, 0.75);
+      background: rgba(10, 11, 10, 0.78);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
@@ -162,7 +163,7 @@
       text-decoration: none;
       color: var(--muted);
       padding: 0.4rem 0.85rem;
-      border-radius: 999px;
+      border-radius: 6px;
       font-size: 0.82rem;
       font-weight: 500;
       border: 1px solid transparent;
@@ -177,20 +178,20 @@
 
     nav a.active {
       color: #fff;
-      background: rgba(99, 102, 241, 0.2);
-      border-color: rgba(99, 102, 241, 0.4);
-      box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+      background: rgba(213, 181, 111, 0.13);
+      border-color: rgba(213, 181, 111, 0.32);
+      box-shadow: inset 0 -1px 0 rgba(213, 181, 111, 0.18);
     }
 
     /* 主内容 */
     .page {
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 2rem 1.25rem 5rem;
+      padding: 1.6rem 1.25rem 5rem;
     }
 
     section {
-      margin-bottom: 4rem;
+      margin-bottom: 4.7rem;
       opacity: 0;
       transform: translateY(28px);
       transition: opacity 0.6s ease, transform 0.6s ease;
@@ -203,11 +204,12 @@
 
     .section-head {
       position: relative;
-      margin-bottom: 1.75rem;
-      padding: 1.5rem 1.5rem 1.5rem 1.25rem;
+      margin-bottom: 1.8rem;
+      padding: 0 0 1.1rem 1.15rem;
       border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--border);
       overflow: hidden;
     }
 
@@ -215,16 +217,16 @@
       content: "";
       position: absolute;
       left: 0;
-      top: 0;
+      top: 0.25rem;
       bottom: 0;
-      width: 4px;
+      width: 3px;
       background: var(--accent-gradient, linear-gradient(180deg, #6366f1, #a855f7));
       border-radius: 4px 0 0 4px;
     }
 
     .section-num {
       position: absolute;
-      right: 1rem;
+      right: 0;
       top: 50%;
       transform: translateY(-50%);
       font-size: clamp(3rem, 8vw, 5rem);
@@ -242,7 +244,7 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent, #a5b4fc);
+      color: var(--accent, #d5b56f);
       margin-bottom: 0.4rem;
     }
 
@@ -262,45 +264,45 @@
     }
 
     /* 章节配色 */
-    #intro { --accent: #a5b4fc; --accent-gradient: linear-gradient(180deg, #818cf8, #c084fc); }
-    #habit1 { --accent: #34d399; --accent-gradient: linear-gradient(180deg, #10b981, #34d399); }
-    #habit2 { --accent: #60a5fa; --accent-gradient: linear-gradient(180deg, #3b82f6, #60a5fa); }
-    #habit3 { --accent: #fbbf24; --accent-gradient: linear-gradient(180deg, #f59e0b, #fbbf24); }
-    #relation { --accent: #f472b6; --accent-gradient: linear-gradient(180deg, #ec4899, #f472b6); }
-    #habit4 { --accent: #22d3ee; --accent-gradient: linear-gradient(180deg, #06b6d4, #22d3ee); }
-    #habit5 { --accent: #c084fc; --accent-gradient: linear-gradient(180deg, #a855f7, #c084fc); }
-    #habit6 { --accent: #fb923c; --accent-gradient: linear-gradient(180deg, #f97316, #fb923c); }
-    #habit7 { --accent: #4ade80; --accent-gradient: linear-gradient(180deg, #22c55e, #4ade80); }
+    #intro { --accent: #d5b56f; --accent-gradient: linear-gradient(180deg, #d5b56f, #8db39d); }
+    #habit1 { --accent: #8db39d; --accent-gradient: linear-gradient(180deg, #75a88f, #d5b56f); }
+    #habit2 { --accent: #b8a06d; --accent-gradient: linear-gradient(180deg, #d5b56f, #a88955); }
+    #habit3 { --accent: #d6a85c; --accent-gradient: linear-gradient(180deg, #d6a85c, #9fb9a8); }
+    #relation { --accent: #c99582; --accent-gradient: linear-gradient(180deg, #c99582, #d5b56f); }
+    #habit4 { --accent: #96b8b0; --accent-gradient: linear-gradient(180deg, #96b8b0, #d5b56f); }
+    #habit5 { --accent: #b7a4c7; --accent-gradient: linear-gradient(180deg, #b7a4c7, #d5b56f); }
+    #habit6 { --accent: #d89b62; --accent-gradient: linear-gradient(180deg, #d89b62, #9fb9a8); }
+    #habit7 { --accent: #9dbf8f; --accent-gradient: linear-gradient(180deg, #9dbf8f, #d5b56f); }
 
     /* 金句卡片 */
     .quotes {
       display: grid;
-      gap: 0.9rem;
+      gap: 1.05rem;
     }
 
     blockquote {
       position: relative;
       margin: 0;
-      padding: 1.2rem 1.35rem 1.1rem 1.65rem;
+      padding: 1.35rem 1.45rem 1.25rem 1.7rem;
       background:
-        linear-gradient(180deg, rgba(255,255,255,0.052), rgba(255,255,255,0.028)),
-        var(--surface);
+        linear-gradient(180deg, rgba(237,232,218,0.064), rgba(237,232,218,0.028)),
+        var(--paper);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.16);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.22);
       overflow: hidden;
-      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     blockquote::before {
       content: "\201C";
       position: absolute;
-      left: 0.65rem;
-      top: 0.1rem;
-      font-size: 2rem;
+      left: 0.62rem;
+      top: 0.18rem;
+      font-size: 2.15rem;
       line-height: 1;
-      color: var(--accent, #6366f1);
-      opacity: 0.5;
+      color: var(--accent, #d5b56f);
+      opacity: 0.42;
       font-family: Georgia, serif;
     }
 
@@ -310,60 +312,62 @@
       left: 0;
       top: 0.9rem;
       bottom: 0.9rem;
-      width: 2px;
-      border-radius: 2px;
-      background: var(--accent, #6366f1);
-      opacity: 0.36;
+      width: 1px;
+      border-radius: 1px;
+      background: var(--accent, #d5b56f);
+      opacity: 0.44;
     }
 
     blockquote:hover {
-      transform: translateX(3px);
+      transform: translateY(-2px);
       background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.14);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255,255,255,0.03);
+      border-color: rgba(237, 232, 218, 0.18);
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(213, 181, 111, 0.04);
     }
 
     blockquote p {
       margin: 0;
-      font-size: 1rem;
-      color: #d8dde7;
+      font-size: 1.02rem;
+      color: var(--ink);
       text-wrap: pretty;
     }
 
     .quote-note {
-      margin-top: 0.62rem;
-      padding-top: 0.58rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.065);
+      position: relative;
+      margin-top: 0.86rem;
+      padding: 0.78rem 0 0 1.05rem;
+      border-top: 1px solid rgba(237, 232, 218, 0.085);
       color: var(--quiet);
-      font-size: 0.82rem;
-      line-height: 1.65;
-      letter-spacing: 0.01em;
+      font-size: 0.86rem;
+      line-height: 1.78;
+      letter-spacing: 0;
     }
 
     .quote-note::before {
-      content: "旁批";
-      display: inline-block;
-      margin-right: 0.55rem;
-      color: var(--accent, #a5b4fc);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.05rem;
+      width: 0.38rem;
+      height: 1px;
+      background: var(--accent, #d5b56f);
+      opacity: 0.72;
     }
 
     /* 高亮金句（较短有力的句子） */
     blockquote.featured {
-      padding: 1.55rem 1.55rem 1.35rem 1.85rem;
+      padding: 1.72rem 1.7rem 1.5rem 1.95rem;
       background:
-        linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.026)),
-        radial-gradient(circle at 0 0, rgba(165, 180, 252, 0.08), transparent 18rem);
-      border-color: rgba(255, 255, 255, 0.12);
+        linear-gradient(135deg, rgba(213,181,111,0.105), rgba(237,232,218,0.038) 44%, rgba(141,179,157,0.055)),
+        var(--paper);
+      border-color: rgba(213, 181, 111, 0.22);
     }
 
     blockquote.featured p {
-      font-size: 1.1rem;
+      font-size: 1.14rem;
       font-weight: 600;
       color: var(--text);
-      letter-spacing: -0.01em;
+      letter-spacing: 0;
     }
 
     blockquote.featured::before {
@@ -372,23 +376,23 @@
     }
 
     blockquote.featured .quote-note {
-      color: #9099aa;
-      font-size: 0.85rem;
+      color: #a99f8d;
+      font-size: 0.9rem;
     }
 
     /* 说明块 */
     .note {
       margin-top: 1.25rem;
       padding: 1.25rem 1.5rem;
-      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      background: linear-gradient(135deg, rgba(237,232,218,0.052), rgba(237,232,218,0.02));
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius);
       font-size: 0.93rem;
-      color: #c4cad4;
+      color: #cfc5b4;
     }
 
     .note strong {
-      color: var(--accent, #a5b4fc);
+      color: var(--accent, #d5b56f);
       font-weight: 700;
     }
 
@@ -942,6 +946,92 @@
       "良知像心里的微光，提醒我们什么时候偏离了真正重要的路。"
     ];
 
+    const reflectiveQuoteNotes = [
+      "这句话经典在于把成功从外部结果拉回内部根基。真正能长期托住人生的，不是一次漂亮的成绩，而是人在无人看见时仍会选择什么。",
+      "核心若不稳定，进步会变成漂移；进步若停止，核心会变成僵化。它提醒我们：原则负责定向，行动负责让原则活在今天。",
+      "效率不是把错误的事做得更快。原则像方向盘，少了它，速度越高，偏离得越远。",
+      "重要的事常常不喧哗，所以必须被主动安放。把它放在精力最完整的时段，其实是在承认：人生最深的目标不该只捡剩余时间。",
+      "这不是赞美忙里偷闲，而是指出反思本身就是产能。越在高速运转时，越需要停下来校准判断，否则勤奋会替盲目加速。",
+      "变化越大，技巧越容易过期，习惯和原则反而越显出重量。动荡不是让人放弃根基，而是检验根基是否真的存在。",
+      "这句话拆穿了个人英雄叙事的局限。越大的成就越依赖信任、协作和互补，人的高度往往藏在他能成全多少关系里。",
+      "技巧能改善表面互动，却不能制造内在安宁。真正的平和来自价值、良知和关系一致，而不是把话说得更漂亮。",
+      "改变不是被说服出来的，而是在人自己看见意义之后发生的。它要求我们少一点控制欲，多一点示范和陪伴。",
+      "这段话的力量在于把自尊从他人评价中解放出来。当对错不再依赖是否被发现，人就开始拥有真正的内在秩序。",
+      "思维方式之所以难改，是因为它通常不以观点的形式出现，而以“我以为事实就是这样”的形式存在。看见自己的镜片，是改变的第一步。",
+      "善念不是人际技巧之外的装饰，而是技巧能否成立的土壤。没有善意，技巧会变成操控；有善意，方法才有生命。",
+      "人会先感受到你是什么样的人，再评估你说了什么。品格的说服力慢，却深，因为它绕不过伪装。",
+      "“看”世界的方法决定我们以为什么是问题、什么是机会。改变视角，往往比改变答案更根本。",
+      "行为和态度不是凭空冒出来的，它们背后有一套解释世界的方式。想改变行动，必须追到它的源头。",
+      "突破首先发生在旧边界松动的那一刻。所谓创新，常常不是多知道一个答案，而是终于敢怀疑旧问题。",
+      "实践解决此时此地，原则连接长期和普遍。懂得这个区别，人就不会把一时有效的方法误当成永恒真理。",
+      "态度和行为可以被短期训练，思维方式却决定它们会不会反复回到原点。改河道，比一次次打捞漂流物更根本。",
+      "卓越被称为习惯，是因为命运很少由单个高光时刻决定。真正塑造人的，是那些重复到看似平常的选择。",
+      "这句话把命运拆回可练习的链条：思想、行动、习惯、品德。它给人的力量在于，宏大的命运最终落在今天的小选择里。",
+      "人不是孤岛，越成熟越会承认互赖。高级的人性必须在关系中受检验，因为关系最能暴露我们的真实修养。",
+      "产出和产能的平衡，是反急功近利的智慧。只榨取成果而不养护能力，短期像效率，长期是透支。",
+      "这句话可贵在于承认人有选择回应的能力。环境会给我们材料，但不必替我们决定成为什么样的人。",
+      "三种价值观说明：即便无法选择遭遇，仍能选择赋予遭遇的意义。人的尊严，常常就在最后这一点自由里。",
+      "影响圈让人从抱怨转向建设。它不否认困难，而是提醒我们把心力投到仍然能够发生作用的地方。",
+      "由内而外不是退回自我，而是先把自己变成可靠的起点。一个人没有内在改变，外在影响往往只是短暂施压。",
+      "承认错误之所以重要，是因为它把失败从身份打击变成学习材料。越快面对，越能保住成长的主动权。",
+      "承诺是影响圈的核心，因为它让意志变得可见。一个人能守住小承诺，才慢慢建立起对自己和他人的信用。",
+      "目标和承诺把人生从情绪流动中固定下来。它们不是束缚自由，而是让自由有可兑现的方向。",
+      "这句话把影响力从审判转成照亮。真正能改变关系的，往往不是指出谁错，而是先活出一个更好的可能。",
+      "负责不是把一切责任揽到自己身上，而是承认自己仍有回应空间。积极主动的底色，就是不把人生全部交给外界。",
+      "把幸福寄托在外界变化上，人就会不断等待世界配合自己。内在性情的改变，才让幸福有了不随天气摇晃的根。",
+      "以终为始让人先看见终点，再安排脚步。它防止我们用忙碌掩盖迷路，也让选择有了取舍标准。",
+      "目标不是行动之后的装饰，而是行动之前的判断。没有目标，努力很容易变成对焦虑的即时安抚。",
+      "管理回答“怎么做”，领导回答“为什么做、做什么”。这句话经典在于提醒我们：方向错了，效率越高越危险。",
+      "汗水只能证明投入，不能证明方向。真正的成熟，是愿意在用力之前先问：这条路是否值得。",
+      "管理可以把流程打磨得很漂亮，却无法替代方向判断。很多失败不是做得不够好，而是把不该做的事做得太好。",
+      "价值观不清时，效率会服务于混乱。越会执行的人，越需要先确认自己正在执行谁的人生。",
+      "原则中心给人一个稳定坐标。外界角色会变，情绪会变，原则让人能从更高处审视这些变化。",
+      "安全感、方向、智慧和力量不是四个口号，而是一个稳定核心的四种结果。人心里有轴，行动才不容易散。",
+      "真正的使命宣言不是墙上的文字，而是共同选择的方向。它能让人少靠监督，多靠自觉，因为大家知道自己为什么在这里。",
+      "独立意志是要事第一的前提，因为优先级总会受到诱惑考验。不能对冲动说不，就很难对重要之事说是。",
+      "重要的事不会自动排到前面，它需要被辨认、被保护、被安排。领导和管理在这里相接：先定价值，再定日程。",
+      "价值观最真实的时刻，往往是欲望最强、压力最大的时候。能在那一刻守住选择，才说明价值观不是口号。",
+      "第一象限会膨胀，是因为危机有即时回报：它让人感觉自己很必要。可长期被危机驱动，人生会失去主动设计的空间。",
+      "第二象限像预防针，不喧哗，却改变未来问题的数量。它的智慧在于提前投资，而不是等疼痛来证明重要。",
+      "把注意力放在机会上，不是逃避问题，而是寻找可建设的下一步。问题意识让人警觉，机会意识让人行动。",
+      "说“不”的勇气，本质上是在替真正重要的事守门。每一次轻易答应，都是在让别人的紧急挤走自己的使命。",
+      "授权不是把事情丢出去，而是让结果、信任和能力一起成长。一个组织能不能变大，常常取决于它能不能让人承担。",
+      "指令型授权适合低成熟度或高风险场景，但它也容易让人只盯步骤。它解决执行问题，却未必培养判断力。",
+      "责任型授权把人当成完整的行动者。它要求信任，也要求清晰边界，因为自由只有和责任相连才会产生效能。",
+      "良好关系的基础不是讨好，而是自我管理。一个不能理解和约束自己的人，很难长期稳定地理解别人。",
+      "独立是互赖的地基，因为合作需要两个站得住的人。没有独立，互赖容易退化成依附、控制或互相消耗。",
+      "信赖降低沟通的摩擦成本。人一旦不必随时防备，信息、情绪和真实需要才会更顺畅地流动。",
+      "倾听之所以珍贵，是因为它暂时放下了“我”的中心。很多关系真正需要的不是立刻被解决，而是先被认真看见。",
+      "关系是长期投资，意味着不能只在需要时提款。日常的小理解、小守信、小尊重，才是关键时刻能支取的余额。",
+      "问题的反面是契机，因为冲突会暴露被忽视的真实。愿意面对问题的人，才可能看见关系和系统的下一种可能。",
+      "逃避会让表面暂时安静，却让时间悄悄流失。许多痛苦不是来自问题本身，而是来自我们迟迟不愿进入问题。",
+      "合作价值不能只靠口头倡导，还需要机制承认。奖励什么，组织就会长出什么；制度是价值观最诚实的表达。",
+      "这句话的格局在于把一次交易放到长期关系里看。眼前没成交，但尊重和体面会保存未来合作的可能。",
+      "先理解别人，是因为人的耳朵通常会向理解自己的人打开。表达想被接住，必须先让对方感到被接住。",
+      "同理心倾听不是准备反驳，也不是替对方下结论。它要求我们先进入对方的处境，理解那套感受为什么成立。",
+      "被理解会让人放下防备，这是巨额情感投资的原因。人在感到安全之后，才更可能一起面对真相。",
+      "倾听有风险，因为真正理解对方可能改变自己。它不是礼貌动作，而是一种愿意被事实和他人经验修正的开放。",
+      "杰出的销售不是把产品推出去，而是诚实地靠近问题。敢承认不适合，反而说明你把客户利益放在成交之前。",
+      "“首先理解别人”之所以广泛适用，是因为它触及所有关系的入口。人只有在被理解之后，才更愿意理解你。",
+      "品德建立信任，感情打开通道，理性提供判断。顺序一旦倒置，再漂亮的道理也可能进不了对方的心。",
+      "相同意见带来确认，差异带来扩展。真正的收获常常来自那些逼我们重新审视自己假设的人。",
+      "统合综效不是折中，而是创造第三种更高质量的可能。它要求双方都不急着守住原方案，而愿意共同生成新方案。",
+      "尊重差异不是礼貌用语，而是承认别人经验中可能有自己缺少的真相。差异被理解时，就会从阻力变成资源。",
+      "创新必须承受不确定，因为新路在出现前无法被完全证明。不愿试错的人，通常只能重复已经安全但有限的答案。",
+      "诚恳说出难说的话，是关系中的勇气。它可能带来不适，却也可能打通长期被回避的真实回路。",
+      "模仿大师容易学到姿态，追求大师所追求的才接近精神。它提醒我们：不要崇拜形式，要追问背后的原则。",
+      "第三条道路出现之前，必须先松开非输即赢的框架。人的创造力常常被二选一困住，而不是被现实本身困住。",
+      "不同模式让关系变得珍贵，因为它们扩展了我们的世界。差异若被尊重，就不只是分歧，而是看见更多现实的入口。",
+      "双赢和理解让方案不必困在输赢之间。第三条路不是妥协掉各自需要，而是寻找能更完整回应双方需要的结构。",
+      "磨练自己是最值得的投资，因为它会改变你处理一切资源的能力。外在资源会消耗，内在能力会复利。",
+      "安全感不只来自拥有多少，而来自还能创造多少。真正可靠的不是存量，而是持续学习、适应和再造的能力。",
+      "用潜能看人，是给对方一个重新生长的空间。标签把人固定在过去，期待则可能唤醒他尚未活出的部分。",
+      "好的期待不是压迫，而是把人召向更高的自己。它相信人的可能性，并用这种相信改变对方看待自己的方式。",
+      "良知像内在的微光，提醒我们何时偏离真正重要的路。它不一定喧哗，却常常是人生最可靠的校准器。"
+    ];
+
+    quoteNotes.splice(0, quoteNotes.length, ...reflectiveQuoteNotes);
+
     const quoteBlocks = document.querySelectorAll("blockquote");
     quoteBlocks.forEach((quote, index) => {
       if (!quote.querySelector(".quote-note") && quoteNotes[index]) {
@@ -960,7 +1050,7 @@
     const sections = document.querySelectorAll("section");
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
-    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.02, rootMargin: "0px 0px -40px 0px" });
     sections.forEach((s) => observer.observe(s));
 
     // 导航高亮
