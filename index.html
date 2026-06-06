@@ -7,13 +7,14 @@
   <title>高效能人士的七个习惯 · 金句摘要</title>
   <style>
     :root {
-      --bg: #08090d;
-      --surface: rgba(255, 255, 255, 0.04);
-      --surface-hover: rgba(255, 255, 255, 0.07);
+      --bg: #07080b;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 255, 255, 0.075);
       --text: #f0f2f5;
-      --muted: #8b95a8;
+      --muted: #9aa3b4;
+      --quiet: #747d8f;
       --border: rgba(255, 255, 255, 0.08);
-      --glow: rgba(99, 102, 241, 0.35);
+      --glow: rgba(148, 163, 184, 0.22);
       --radius: 16px;
       --font: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
     }
@@ -39,9 +40,8 @@
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.22), transparent),
-        radial-gradient(ellipse 60% 40% at 85% 10%, rgba(236, 72, 153, 0.14), transparent),
-        radial-gradient(ellipse 50% 60% at 50% 100%, rgba(16, 185, 129, 0.1), transparent);
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(148, 163, 184, 0.18), transparent 62%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.84), rgba(7, 8, 11, 0.96) 36%, #07080b);
     }
 
     .bg-mesh::after {
@@ -50,6 +50,16 @@
       inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
       opacity: 0.4;
+    }
+
+    .bg-mesh::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent, rgba(255,255,255,0.035) 48%, rgba(255,255,255,0.055) 50%, rgba(255,255,255,0.035) 52%, transparent),
+        radial-gradient(circle at 50% 16rem, rgba(255,255,255,0.055), transparent 34rem);
+      opacity: 0.72;
     }
 
     /* Hero */
@@ -83,7 +93,7 @@
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #fff 30%, #a5b4fc 70%, #f472b6);
+      background: linear-gradient(135deg, #fff 18%, #dbeafe 58%, #a5b4fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -92,7 +102,7 @@
 
     .hero p {
       margin: 0 auto;
-      max-width: 420px;
+      max-width: 520px;
       color: var(--muted);
       font-size: 1.05rem;
       animation: fadeUp 0.7s 0.2s ease both;
@@ -265,17 +275,21 @@
     /* 金句卡片 */
     .quotes {
       display: grid;
-      gap: 0.75rem;
+      gap: 0.9rem;
     }
 
     blockquote {
       position: relative;
       margin: 0;
-      padding: 1.15rem 1.25rem 1.15rem 1.5rem;
-      background: var(--surface);
+      padding: 1.2rem 1.35rem 1.1rem 1.65rem;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.052), rgba(255,255,255,0.028)),
+        var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
     }
 
     blockquote::before {
@@ -290,24 +304,59 @@
       font-family: Georgia, serif;
     }
 
+    blockquote::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.9rem;
+      bottom: 0.9rem;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--accent, #6366f1);
+      opacity: 0.36;
+    }
+
     blockquote:hover {
-      transform: translateX(4px);
+      transform: translateX(3px);
       background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.12);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), -3px 0 0 var(--accent, #6366f1);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255,255,255,0.03);
     }
 
     blockquote p {
       margin: 0;
-      font-size: 0.97rem;
-      color: #d1d5db;
+      font-size: 1rem;
+      color: #d8dde7;
+      text-wrap: pretty;
+    }
+
+    .quote-note {
+      margin-top: 0.62rem;
+      padding-top: 0.58rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.065);
+      color: var(--quiet);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+    }
+
+    .quote-note::before {
+      content: "旁批";
+      display: inline-block;
+      margin-right: 0.55rem;
+      color: var(--accent, #a5b4fc);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
     }
 
     /* 高亮金句（较短有力的句子） */
     blockquote.featured {
-      padding: 1.5rem 1.5rem 1.5rem 1.75rem;
-      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-      border-color: rgba(255, 255, 255, 0.1);
+      padding: 1.55rem 1.55rem 1.35rem 1.85rem;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.026)),
+        radial-gradient(circle at 0 0, rgba(165, 180, 252, 0.08), transparent 18rem);
+      border-color: rgba(255, 255, 255, 0.12);
     }
 
     blockquote.featured p {
@@ -320,6 +369,11 @@
     blockquote.featured::before {
       font-size: 2.8rem;
       opacity: 0.7;
+    }
+
+    blockquote.featured .quote-note {
+      color: #9099aa;
+      font-size: 0.85rem;
     }
 
     /* 说明块 */
@@ -505,6 +559,12 @@
       .hero-stats { gap: 1.5rem; }
       .hero-stats strong { font-size: 1.4rem; }
       .section-num { display: none; }
+      .page { padding-inline: 1rem; }
+      blockquote { padding: 1.05rem 1rem 1rem 1.25rem; }
+      blockquote.featured { padding: 1.25rem 1.05rem 1.12rem 1.35rem; }
+      blockquote p { font-size: 0.95rem; }
+      blockquote.featured p { font-size: 1.02rem; }
+      .quote-note { font-size: 0.78rem; }
       blockquote:hover { transform: none; }
     }
 
@@ -798,6 +858,104 @@
   </main>
 
   <script>
+    const quoteNotes = [
+      "成功不是贴上去的标签，而是日复一日长出来的纹理。",
+      "守住不变的价值，同时让行动持续更新，才不会在变化里散掉。",
+      "原则像地基，看不见时最容易被忽略，出问题时却最先显形。",
+      "真正重要的事，需要被放到头脑最清醒、心力最完整的时候。",
+      "留白不是偷懒，而是让判断力有机会从喧闹里浮上来。",
+      "环境越复杂，越需要回到那些经得起压力的基本习惯。",
+      "个人能力能打开一扇门，长期成就往往要靠彼此成全。",
+      "技巧可以让话说得漂亮，善意和原则才让心真的安定。",
+      "改变只能从里面发生，外面的劝说最多只是轻轻敲门。",
+      "当评价的尺子握在自己手里，人就不必活在别人的目光天气里。",
+      "我们常以为自己在看事实，其实很多时候是在看旧镜片。",
+      "善意不是软弱，它让方法有温度，也让关系有生命。",
+      "一个人的底色，常常比他说过的话更早抵达别人心里。",
+      "看世界的方式，决定了世界向我们呈现出什么形状。",
+      "行为不是孤立发生的，它们大多从某种看法里长出来。",
+      "真正的突破，常常先发生在脑中的边界被推开那一刻。",
+      "方法会随场景变化，原则却像方向感，帮人穿过不同地形。",
+      "只修补行为很容易反复，调整看法才可能改变整条河道。",
+      "卓越不靠灵光一闪，而靠一次次普通选择的累积。",
+      "命运听起来宏大，其实常常藏在每天重复的小动作里。",
+      "人成熟到一定程度，就会明白高处的风景离不开关系。",
+      "产出和产能都要被照顾，透支换来的效率终究会反噬自己。",
+      "生命的可贵之处，在于人不是只能被环境推着走。",
+      "经历、创造和态度，像三盏灯，照见人如何给生命赋值。",
+      "把力气投向能影响的地方，焦虑就会慢慢变成行动。",
+      "由内而外不是退缩，而是先把自己变成可靠的起点。",
+      "承认错误需要勇气，也会把失败从污点变成教材。",
+      "承诺是影响圈的核心，因为它让自己先成为可信的人。",
+      "许多改变不需要惊天动地，先答应一件事，再认真做到。",
+      "少一点裁判席，多一点行动本身，关系和问题都会更有出口。",
+      "负责不是背负一切，而是承认自己仍然有选择和回应的空间。",
+      "把幸福寄存在外界，就像把钥匙交给天气，终究很难安稳。",
+      "先在心里把终点看清，脚下的路才不至于越走越散。",
+      "目标不是行动的装饰，它决定了行动是否值得持续。",
+      "管理让梯子爬得更快，领导先确认梯子靠在对的墙上。",
+      "忙碌本身不证明方向正确，汗水也需要被愿景校准。",
+      "如果只沉迷管理细节，人可能把错误方向打磨得很精致。",
+      "价值观不清楚时，效率越高，可能只是更快地偏离自己。",
+      "原则中心让人不被情绪和环境牵着走，心里有一根稳定的轴。",
+      "安全感、方向、智慧和力量，来自一个能反复校验的内在核心。",
+      "共同愿景不是口号，它能让人自发地把力气往同一处放。",
+      "没有独立意志，优先级就很容易被临时欲望接管。",
+      "重要的事需要先被认出来，然后被郑重地安排进生活。",
+      "价值观真正受考验的地方，往往就在冲动最强的那一刻。",
+      "总被危机拖着跑，生活就会慢慢失去主动设计的空间。",
+      "第二象限像预防针，平时不显眼，却能减少后来的疼痛。",
+      "把注意力放在机会，人就更容易看见可建设的下一步。",
+      "拒绝不是冷漠，而是在替真正重要的东西守门。",
+      "好的授权不是甩手，而是让能力和责任一起长大。",
+      "指令型授权适合明确流程，但也容易让人只盯着步骤。",
+      "责任型授权把人当成完整的行动者，信任他交出结果。",
+      "能与人互赖的人，先要能稳定地管理自己。",
+      "独立不是终点，它只是让真正的合作有了坚实地面。",
+      "信赖减少防备，让沟通不必先穿过厚厚的盔甲。",
+      "很多时候，最深的陪伴不是给答案，而是认真把对方听完。",
+      "关系不会凭空变好，它需要像账户一样持续存入善意。",
+      "问题不只会挡路，也常常把新的可能性推到面前。",
+      "逃避让冲突变得安静，却也让时间一点点流失。",
+      "真正的合作需要制度也支持合作，而不只是嘴上鼓励。",
+      "体面地不成交，是给未来的信任留一扇门。",
+      "先理解对方，才有机会让自己的表达进入对方心里。",
+      "同理心倾听不是等着反驳，而是暂时住进对方的处境里。",
+      "被真正理解，会让人愿意放下防备，也愿意靠近。",
+      "倾听之所以有风险，是因为它可能改变我们原来的判断。",
+      "好的销售不是推出产品，而是诚实地靠近真实需要。",
+      "理解别人不是技巧表演，而是许多关系场景里的基本原则。",
+      "品德决定信任，感情打开通道，理性才有安放的位置。",
+      "相同意见让人舒服，差异却更可能带来新的视野。",
+      "统合综效不是折中，而是把差异组织成更大的创造力。",
+      "尊重差异不是礼貌用语，而是看见别人经验里的价值。",
+      "创新要承受不确定，愿意试错的人才可能走到新地方。",
+      "真诚表达难免有重量，但它也可能打开沉默已久的回路。",
+      "模仿动作只能学到表面，追问追求才能靠近精神。",
+      "第三条路出现之前，先要松开非此即彼的框。",
+      "差异不是关系的噪音，它可能正是关系最珍贵的资料。",
+      "当双方都愿意理解和成全，方案就不必困在输赢之间。",
+      "投资自己不会立刻热闹，却会在漫长人生里持续复利。",
+      "安全感不只来自已有资源，更来自持续创造资源的能力。",
+      "用潜能看人，是给对方一个重新生长的空间。",
+      "期待不是压力本身，好的期待能把人引向更高的自己。",
+      "良知像心里的微光，提醒我们什么时候偏离了真正重要的路。"
+    ];
+
+    const quoteBlocks = document.querySelectorAll("blockquote");
+    quoteBlocks.forEach((quote, index) => {
+      if (!quote.querySelector(".quote-note") && quoteNotes[index]) {
+        const note = document.createElement("div");
+        note.className = "quote-note";
+        note.textContent = quoteNotes[index];
+        quote.appendChild(note);
+      }
+    });
+
+    if (quoteBlocks.length !== quoteNotes.length) {
+      console.warn(`Quote note count mismatch: ${quoteBlocks.length} quotes, ${quoteNotes.length} notes.`);
+    }
+
     // 滚动渐入
     const sections = document.querySelectorAll("section");
     const observer = new IntersectionObserver((entries) => {
